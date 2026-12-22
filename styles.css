@@ -92,6 +92,15 @@ button {
   letter-spacing: 0.04em;
 }
 
+.locked .control-panel > :not(.brand):not(#account),
+.locked .workspace { display: none; }
+.locked .app-shell { display: grid; grid-template-columns: minmax(0, 360px); place-content: center; }
+.locked .control-panel { position: static; height: auto; border-radius: 12px; }
+
+.views[hidden] { display: none; }
+#account { overflow-wrap: anywhere; }
+#syncStatus { color: #d6dedc; }
+#googleLogin { background: white; color: #252b2c; }
 .views {
   display: grid;
   gap: 9px;

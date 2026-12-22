@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "schedules": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'google.com'",
+        ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'google.com' && newData.exists()",
+        ".validate": "newData.hasChildren(['revision', 'payload'])",
+        "revision": { ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1)" },
+        "payload": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 4000000" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

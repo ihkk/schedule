@@ -211,7 +211,10 @@ function loadViews() {
   return { active: "sample", views: [{ id: "sample", name: "示例日程", data: defaultState() }] };
 }
 
-let workspace = loadViews();
+const hosted = location.protocol === "https:" && !["localhost", "127.0.0.1"].includes(location.hostname);
+let cloudSave = null;
+let workspace = hosted ? { active: "main", views: [{ id: "main", name: "我的日程",
+  data: { ...defaultState(), ...monthRange(new Date(), 0), items: [], autoMonth: true } }] } : loadViews();
 let currentView = workspace.views.find((view) => view.id === workspace.active) || workspace.views[0];
 let state = currentView.data;
 let resizeFrame;
@@ -226,6 +229,7 @@ function syncToday() {
 }
 
 function saveState(next = workspace) {
+  if (hosted) return cloudSave ? cloudSave(JSON.stringify(next)) : false;
   const warning = $("#viewWarning");
   try {
     if (readBlocked) throw Error("无法读取本地日程，已暂停保存以保护原数据。");
@@ -1142,6 +1146,9 @@ async function exportPng() {
   }
 }
 
-renderControls();
-bindEvents();
-render();
+function startCalendar() {
+  renderControls();
+  bindEvents();
+  render();
+}
+if (!hosted) startCalendar();
