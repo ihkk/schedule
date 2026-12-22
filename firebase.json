@@ -1,8 +1,22 @@
 {
   "hosting": {
     "public": "dist",
-    "predeploy": ["npm run build"],
-    "headers": [{"source":"**","headers":[{"key":"Cache-Control","value":"no-cache"}]}]
+    "predeploy": [
+      "npm run build"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ]
   },
-  "database": { "rules": "database.rules.json" }
+  "database": {
+    "rules": "database.rules.json"
+  }
 }

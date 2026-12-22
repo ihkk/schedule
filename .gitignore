@@ -4,3 +4,4 @@ database-debug*.log
 dist/
 node_modules/
 .env*
+firebase.auth.local.json
